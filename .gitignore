@@ -1,0 +1,60 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# --- Virtual environments ---
+venv/
+.venv/
+env/
+ENV/
+peakflo-eval/
+
+# --- Environment / secrets ---
+.env
+!.env.example
+
+# --- Generated / synthetic data (JSON scattered across folders) ---
+# catches data/*.json, tests/*.json, results/*.json, or any nested folder's json
+**/data/*.json
+**/results/*.json
+**/*.jsonl
+!tests/scenarios.json
+# scenarios.json is hand-curated (not generator output) so we keep it tracked
+# remove the line above if you want it untracked too
+
+# --- Chroma / vector store persisted data ---
+**/chroma_db/
+**/*.sqlite3
+**/*.sqlite
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- OS / Editor junk ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- Grafana/Prometheus local state (if run locally, not via docker) ---
+monitoring/grafana/data/
+monitoring/prometheus_data/
+
+# --- Test/coverage artifacts ---
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- LangSmith / local trace cache (if any) ---
+.langsmith/
